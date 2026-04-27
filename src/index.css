@@ -1,0 +1,67 @@
+@import url("https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Fredoka:wght@500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: "Fredoka", "Comic Neue", system-ui, -apple-system, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  background: #b6e6ff;
+}
+
+/* Make any image used as a sprite render crisply at any zoom */
+img.sprite {
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* The white-background PNGs from the generator are color-keyed into real
+ * transparent images by <Sprite>; no blend-mode hack needed. */
+
+/* Cursor when a tool is held */
+.holding-tool,
+.holding-tool * {
+  cursor: pointer;
+}
+
+/* Soft scroll for tool tray on small screens */
+.tool-tray {
+  scrollbar-width: none;
+}
+.tool-tray::-webkit-scrollbar {
+  display: none;
+}
+
+/* Floating heart / sparkle pop */
+@keyframes float-up {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.6);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -16px) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -90px) scale(0.9);
+  }
+}
+.float-up {
+  animation: float-up 1.4s ease-out forwards;
+}
