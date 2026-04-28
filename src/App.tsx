@@ -1,4 +1,5 @@
-import { GameProvider, useGame } from "./game/state";
+import { GameProvider } from "./game/state";
+import { useGame } from "./game/hooks";
 import { Stage } from "./components/Stage";
 import { StatBars } from "./components/StatBar";
 import { Toolbar } from "./components/Toolbar";

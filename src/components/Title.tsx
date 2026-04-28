@@ -1,4 +1,4 @@
-import { useGame } from "../game/state";
+import { useGame } from "../game/hooks";
 
 export function Title() {
   const { setScreen } = useGame();
@@ -20,7 +20,7 @@ export function Title() {
       </p>
       <button
         onClick={() => setScreen("play")}
-        className="mt-6 bg-pink-500 hover:bg-pink-600 active:scale-95 transition text-white font-bold text-2xl rounded-full px-10 py-4 shadow-lg"
+        className="mt-6 bg-pink-500 hover:bg-pink-600 active:scale-95 transition text-white font-bold text-2xl rounded-full px-10 py-4 shadow-lg outline-none focus-visible:ring-4 focus-visible:ring-pink-300 focus-visible:ring-offset-2"
       >
         ▶ Start Playing
       </button>

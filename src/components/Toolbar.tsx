@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useGame } from "../game/state";
+import { useGame } from "../game/hooks";
 import type { AccessoryId, BedId, ToolId } from "../game/types";
 import { startClapDetector } from "../audio/clapDetector";
 import { Sprite } from "./Sprite";
@@ -53,7 +53,7 @@ function Tabs() {
                 setScreen(t.id);
               }
             }}
-            className={`px-3 py-1.5 rounded-t-2xl text-sm font-bold transition-colors ${
+            className={`px-3 py-1.5 rounded-t-2xl text-sm font-bold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-pink-400 focus-visible:ring-offset-1 ${
               active
                 ? "bg-white text-pink-600 shadow"
                 : "bg-pink-200/60 text-pink-900/70 hover:bg-pink-200"
@@ -80,8 +80,10 @@ function ToolsPanel() {
           return (
             <button
               key={t.id}
+              aria-label={selected ? `Deselect ${t.label}` : `Select ${t.label}`}
+              aria-pressed={selected}
               onClick={() => selectTool(selected ? null : t.id)}
-              className={`flex flex-col items-center justify-end px-2 pt-2 pb-1 rounded-2xl border-2 transition-transform duration-150 active:scale-95 bg-white ${
+              className={`flex flex-col items-center justify-end px-2 pt-2 pb-1 rounded-2xl border-2 transition-transform duration-150 active:scale-95 bg-white outline-none focus-visible:ring-2 focus-visible:ring-pink-400 focus-visible:ring-offset-1 ${
                 selected
                   ? "border-pink-500 ring-4 ring-pink-200 -translate-y-1"
                   : "border-white/80 shadow"
@@ -144,8 +146,9 @@ function TricksPanel() {
       <div className="w-px h-14 bg-pink-200 mx-1" />
       {listening ? (
         <button
+          aria-label="Stop listening for claps"
           onClick={stopListening}
-          className="flex flex-col items-center justify-center px-3 py-2 rounded-2xl border-2 border-red-400 bg-red-50 text-red-700 font-bold shadow active:scale-95 animate-pulse"
+          className="flex flex-col items-center justify-center px-3 py-2 rounded-2xl border-2 border-red-400 bg-red-50 text-red-700 font-bold shadow active:scale-95 animate-pulse outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-1"
           style={{ width: 92 }}
         >
           <span className="text-2xl">👏</span>
@@ -154,8 +157,9 @@ function TricksPanel() {
         </button>
       ) : (
         <button
+          aria-label="Start listening for claps"
           onClick={startListening}
-          className="flex flex-col items-center justify-center px-3 py-2 rounded-2xl border-2 border-purple-400 bg-purple-50 text-purple-700 font-bold shadow active:scale-95"
+          className="flex flex-col items-center justify-center px-3 py-2 rounded-2xl border-2 border-purple-400 bg-purple-50 text-purple-700 font-bold shadow active:scale-95 outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-1"
           style={{ width: 92 }}
         >
           <span className="text-2xl">👏</span>
@@ -181,8 +185,9 @@ function TrickCard({
 }) {
   return (
     <button
+      aria-label={`${title} trick`}
       onClick={onClick}
-      className="flex flex-col items-center justify-center px-3 py-2 rounded-2xl border-2 border-pink-300 bg-white shadow active:scale-95 transition-transform"
+      className="flex flex-col items-center justify-center px-3 py-2 rounded-2xl border-2 border-pink-300 bg-white shadow active:scale-95 transition-transform outline-none focus-visible:ring-2 focus-visible:ring-pink-400 focus-visible:ring-offset-1"
       style={{ width: 78 }}
     >
       <span className="text-2xl">{emoji}</span>
@@ -204,8 +209,10 @@ function StylePanel() {
           return (
             <button
               key={String(h.id)}
+              aria-label={`${h.label} hair accessory`}
+              aria-pressed={selected}
               onClick={() => setAccessory(h.id)}
-              className={`flex flex-col items-center justify-center w-[68px] h-[68px] rounded-2xl border-2 bg-white shadow active:scale-95 ${
+              className={`flex flex-col items-center justify-center w-[68px] h-[68px] rounded-2xl border-2 bg-white shadow active:scale-95 outline-none focus-visible:ring-2 focus-visible:ring-pink-400 focus-visible:ring-offset-1 ${
                 selected
                   ? "border-pink-500 ring-2 ring-pink-200"
                   : "border-white/80"
@@ -237,8 +244,10 @@ function StylePanel() {
           return (
             <button
               key={b.id}
+              aria-label={`${b.label} bed`}
+              aria-pressed={selected}
               onClick={() => setBed(b.id)}
-              className={`flex flex-col items-center justify-center w-[78px] h-[68px] rounded-2xl border-2 bg-white shadow active:scale-95 ${
+              className={`flex flex-col items-center justify-center w-[78px] h-[68px] rounded-2xl border-2 bg-white shadow active:scale-95 outline-none focus-visible:ring-2 focus-visible:ring-pink-400 focus-visible:ring-offset-1 ${
                 selected
                   ? "border-pink-500 ring-2 ring-pink-200"
                   : "border-white/80"

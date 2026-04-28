@@ -63,6 +63,7 @@ export default {
         sparkle: "sparkle 900ms ease-in-out infinite",
         sit: "sit 600ms ease-out forwards",
         roll: "roll 1100ms ease-in-out",
+        speak: "speak 1.1s ease-in-out",
       },
     },
   },

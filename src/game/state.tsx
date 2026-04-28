@@ -1,7 +1,7 @@
 import {
   createContext,
   useCallback,
-  useContext,
+  useLayoutEffect,
   useEffect,
   useMemo,
   useReducer,
@@ -183,12 +183,18 @@ interface Ctx {
   endBath: () => void;
 }
 
+export type { Ctx };
+
 const GameCtx = createContext<Ctx | null>(null);
+
+export { GameCtx };
 
 export function GameProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(reducer, initialState);
   const stateRef = useRef(state);
-  stateRef.current = state;
+  useLayoutEffect(() => {
+    stateRef.current = state;
+  });
 
   // Slow degradation tick
   useEffect(() => {
@@ -310,10 +316,4 @@ export function GameProvider({ children }: { children: ReactNode }) {
   );
 
   return <GameCtx.Provider value={ctx}>{children}</GameCtx.Provider>;
-}
-
-export function useGame() {
-  const ctx = useContext(GameCtx);
-  if (!ctx) throw new Error("useGame must be used inside <GameProvider>");
-  return ctx;
 }
