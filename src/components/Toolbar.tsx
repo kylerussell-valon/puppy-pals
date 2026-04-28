@@ -41,18 +41,12 @@ function Tabs() {
     { id: "closet", label: "Style", emoji: "👑" },
   ];
   return (
-    <div
-      className="flex justify-center gap-1 px-2 pt-1.5 pb-0.5"
-      role="tablist"
-      aria-label="Game screens"
-    >
+    <div className="flex justify-center gap-1 px-2 pt-1.5 pb-0.5">
       {tabs.map((t) => {
         const active = state.screen === t.id;
         return (
           <button
             key={t.id}
-            role="tab"
-            aria-selected={active}
             onClick={() => {
               if (state.screen !== t.id) {
                 selectTool(null);
