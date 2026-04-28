@@ -12,7 +12,11 @@ export async function startClapDetector(onClap: () => void) {
     audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
   });
 
-  const ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
+  const ctx = new (
+    window.AudioContext ||
+    (window as unknown as { webkitAudioContext: typeof AudioContext })
+      .webkitAudioContext
+  )();
   const source = ctx.createMediaStreamSource(stream);
   const analyser = ctx.createAnalyser();
   analyser.fftSize = 1024;

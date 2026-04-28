@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useGame } from "../game/state";
+import { useGame } from "../game/hooks";
 import type { FloatingFx, ToolId } from "../game/types";
 import { Sprite } from "./Sprite";
 
@@ -268,11 +268,12 @@ export function Stage() {
       {/* Small close pill — top-left so it doesn't fight with the held tool */}
       {tool && (
         <button
+          aria-label="Put tool back"
           onClick={(e) => {
             e.stopPropagation();
             selectTool(null);
           }}
-          className="absolute top-3 left-3 bg-white/90 rounded-full px-3 py-1.5 shadow-lg flex items-center gap-1 border-2 border-pink-200 text-sm font-bold text-slate-700 active:scale-95 z-30"
+          className="absolute top-3 left-3 bg-white/90 rounded-full px-3 py-1.5 shadow-lg flex items-center gap-1 border-2 border-pink-200 text-sm font-bold text-slate-700 active:scale-95 z-30 outline-none focus-visible:ring-2 focus-visible:ring-pink-400 focus-visible:ring-offset-1"
         >
           <span className="text-xs text-slate-500">put back</span>
           <span className="text-base leading-none">×</span>
